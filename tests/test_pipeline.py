@@ -16,7 +16,7 @@ from src.model import build_model, count_parameters
 
 class TestPipeline(unittest.TestCase):
     HAS_MANIFEST = C.MANIFEST_PATH.exists()
-    HAS_FEATURES = (C.DATA_DIR / "features_logmel.npz").exists()
+    HAS_FEATURES = C.FEATURE_PATH.exists()
 
     @unittest.skipUnless(HAS_MANIFEST, "data/manifest.csv is missing (run python -m src.download)")
     def test_split_has_no_shared_actors(self) -> None:
