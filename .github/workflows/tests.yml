@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: unit tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install CPU-only PyTorch
+        run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile sources
+        run: python -m compileall -q src report tests
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Check reproducibility metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          runs = sorted(Path("outputs/runs").glob("*/result.json"))
+          assert runs, "no result.json files found"
+          for path in runs:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              for key in ("run", "model", "metrics", "best_epoch"):
+                  assert key in data, f"{path}: missing {key}"
+          print(f"checked {len(runs)} runs")
+          PY

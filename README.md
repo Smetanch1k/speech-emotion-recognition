@@ -6,6 +6,10 @@ RAVDESS деректер жиынында сегіз эмоция сыныбын
 
 Автор: Қабыл Нұрдәулет Бакенұлы, ЖИТ-33, 6В06112 – Жасанды интеллект технологиялары.
 
+[![tests](https://github.com/Smetanch1k/speech-emotion-recognition/actions/workflows/tests.yml/badge.svg)](https://github.com/Smetanch1k/speech-emotion-recognition/actions/workflows/tests.yml)
+[![docs](https://github.com/Smetanch1k/speech-emotion-recognition/actions/workflows/docs.yml/badge.svg)](https://github.com/Smetanch1k/speech-emotion-recognition/actions/workflows/docs.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 ## Мазмұны
 
 - лог-мел спектрограмма белгілері (64×130);
@@ -141,5 +145,34 @@ uvicorn src.app:app --port 8000
 
 ## Лицензия және дереккөздер
 
-Код – оқу мақсатында. RAVDESS деректерінің лицензиясы CC BY-NC-SA 4.0;
-сілтеме: Livingstone S.R., Russo F.A. PLoS ONE 13(5): e0196391, 2018.
+Код және осы репозиторийдегі құжаттар **MIT** лицензиясымен таратылады — `LICENSE` файлын
+қараңыз. RAVDESS деректері репозиторийге қосылмаған: оның лицензиясы **CC BY-NC-SA 4.0**
+(Livingstone S.R., Russo F.A. PLoS ONE 13(5): e0196391, 2018) және ол
+`python -m src.download` пәрменімен жүктеледі.
+
+## Автоматты тексеру (CI)
+
+GitHub Actions екі жұмыс ағынын іске қосады:
+
+- `tests.yml` — тәуелділіктерді орнатып, байт-компиляцияны, модульдік тесттерді және
+  `outputs/runs/*/result.json` файлдарының толықтығын тексереді;
+- `docs.yml` — `report.build_report` және `report.build_presentation` арқылы DOCX/PPTX
+  қайта жинап, оларды артефакт ретінде жүктейді.
+
+Толық PDF нұсқасын (Word өрістерін жаңарту және экспорт) `report/finalize.ps1` скрипті
+жергілікті компьютерде, Microsoft Word орнатылған ортада жасайды.
+
+## Дәйексөз (Citation)
+
+Егер осы жұмысты пайдалансаңыз, `CITATION.cff` файлындағы үлгі бойынша сілтеме жасаңыз:
+
+```bibtex
+@software{kabyl2026ser,
+  author  = {Қабыл, Нұрдәулет Бакенұлы},
+  title   = {Адамның дауысындағы эмоцияларды нейрондық желілер арқылы анықтау},
+  year    = {2026},
+  version = {1.0.0},
+  license = {MIT},
+  url     = {https://github.com/Smetanch1k/speech-emotion-recognition}
+}
+```

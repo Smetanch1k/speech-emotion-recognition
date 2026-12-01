@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import statistics
 import sys
@@ -139,6 +140,18 @@ try:
 except Exception:  # embeddings are optional for the text
     SIL_CNN = float("nan")
     SIL_CRNN = float("nan")
+
+
+FEATURE_MEAN_FALLBACK = -56.87  # dB, training-split statistics (see configs/default.yaml)
+FEATURE_STD_FALLBACK = 20.16
+
+
+def feature_stats() -> tuple[float, float]:
+    """Training-split mean/std of the log-mel cache; fall back to the recorded values."""
+    if C.FEATURE_PATH.exists():
+        cache = np.load(C.FEATURE_PATH, allow_pickle=True)
+        return float(cache["mean"]), float(cache["std"])
+    return FEATURE_MEAN_FALLBACK, FEATURE_STD_FALLBACK
 
 
 def fmt_time(sec: float) -> str:
@@ -645,9 +658,10 @@ def chapter2(rep: Report) -> None:
           "жиіліктерде де белсенділік артады.")
     rep.figure(FIG / "fig_examples.png",
                "Сурет 3 – Сегіз эмоция сыныбының лог-мел спектрограмма мысалдары")
+    feat_mean, feat_std = feature_stats()
     rep.p(f"Нормализация үшін оқыту жиынының ғана статистикасы қолданылады: орташа мән "
-          f"μ = {num(float(np.load(C.FEATURE_PATH)['mean']), 2)} дБ, стандартты ауытқу "
-          f"σ = {num(float(np.load(C.FEATURE_PATH)['std']), 2)} дБ. Әр спектрограмма "
+          f"μ = {num(feat_mean, 2)} дБ, стандартты ауытқу "
+          f"σ = {num(feat_std, 2)} дБ. Әр спектрограмма "
           f"(L − μ) / σ формуласымен масштабталады. Валидация мен тест жиындарының "
           f"статистикасын пайдалану деректердің ағып кетуіне әкелетіндіктен, оған жол "
           f"берілмейді. Нөлдік емес барлық мәндер бірдей шкалаға түскеннен кейін оқыту "
@@ -1090,15 +1104,24 @@ def chapter3(rep: Report) -> None:
           f"белгілердің ажырату қабілетін арттырмайды, керісінше қосымша параметрлер есебінен "
           f"асыра үйренуге ықпал етеді.")
     rep.figure(FIG / "fig_tsne.png", "Сурет 10 – Тест жиыны эмбеддингтерінің t-SNE проекциясы")
-    rep.p(f"10-суретте екі модельдің соңғы жасырын қабатының t-SNE проекциясы көрсетілген "
-          f"[19]. Шоғырлардың бөлінуін сандық бағалау үшін эмбеддингтердегі silhouette "
-          f"коэффициенті есептелді: CNN үшін {num(SIL_CNN, 3)}, CRNN үшін {num(SIL_CRNN, 3)}. "
-          f"Коэффициент −1-ден 1-ге дейін өзгереді және сыныптардың қаншалықты тығыз әрі "
-          f"бір-бірінен алыс орналасқанын көрсетеді. CNN эмбеддингтерінің бөлінуі неғұрлым "
-          f"айқын, бұл 11-кестедегі сандық нәтижемен үйлеседі. Сонымен бірге екі мән де "
-          f"нөлге жақын: бұл сегіз эмоцияның кеңістікте толық ажырамайтынын және "
-          f"шекаралардың бұлыңғыр екенін көрсетеді, яғни қателердің бір бөлігі модельдің "
-          f"кемшілігі емес, деректердің өз құрылымының салдары.")
+    sil_ok = SIL_CNN == SIL_CNN and SIL_CRNN == SIL_CRNN  # False for NaN
+    if sil_ok:
+        sil_txt = (f"Шоғырлардың бөлінуін сандық бағалау үшін эмбеддингтердегі silhouette "
+                   f"коэффициенті есептелді: CNN үшін {num(SIL_CNN, 3)}, CRNN үшін "
+                   f"{num(SIL_CRNN, 3)}. Коэффициент −1-ден 1-ге дейін өзгереді және "
+                   f"сыныптардың қаншалықты тығыз әрі бір-бірінен алыс орналасқанын "
+                   f"көрсетеді. CNN эмбеддингтерінің бөлінуі неғұрлым айқын, бұл 11-кестедегі "
+                   f"сандық нәтижемен үйлеседі. Сонымен бірге екі мән де нөлге жақын: бұл "
+                   f"сегіз эмоцияның кеңістікте толық ажырамайтынын және шекаралардың "
+                   f"бұлыңғыр екенін көрсетеді, яғни қателердің бір бөлігі модельдің кемшілігі "
+                   f"емес, деректердің өз құрылымының салдары.")
+    else:
+        sil_txt = ("Шоғырлардың бөлінуі визуалды түрде салыстырылады: екі модельде де "
+                   "сыныптар толық бөлінбейді, шекаралар бұлыңғыр. Бұл қателердің бір бөлігі "
+                   "модельдің кемшілігі емес, деректердің өз құрылымының салдары екенін "
+                   "көрсетеді.")
+    rep.p("10-суретте екі модельдің соңғы жасырын қабатының t-SNE проекциясы көрсетілген "
+          "[19]. " + sil_txt)
     noaug_acc = statistics.mean(values("cnn_noaug_s", "accuracy"))
     aug_acc = statistics.mean(values("cnn_aug_s", "accuracy"))
     noaug_f1 = statistics.mean(values("cnn_noaug_s", "macro_f1"))
@@ -1586,6 +1609,9 @@ def appendices(rep: Report) -> None:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", default=str(OUT), help="path to the generated .docx")
+    args = ap.parse_args()
     C.ensure_dirs()
     rep = Report()
     title_page(rep)
@@ -1603,8 +1629,8 @@ def main() -> None:
     references(rep)
     ai_disclosure(rep)
     appendices(rep)
-    rep.save(OUT)
-    print("saved:", OUT)
+    rep.save(Path(args.out))
+    print("saved:", args.out)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,52 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "report/**"
+      - "src/**"
+      - "outputs/**"
+      - "data/manifest.csv"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    name: build DOCX + PPTX
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install CPU-only PyTorch
+        run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install project dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build the report (DOCX)
+        run: python -m report.build_report
+
+      - name: Build the presentation (PPTX)
+        run: python -m report.build_presentation
+
+      - name: Show produced files
+        run: ls -lh report/*.docx report/*.pptx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coursework-docx-pptx
+          path: |
+            report/*.docx
+            report/*.pptx
+          if-no-files-found: error
+          retention-days: 30

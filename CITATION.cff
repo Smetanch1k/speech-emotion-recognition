@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Осы жұмысты пайдалансаңыз, төмендегідей сілтеме жасаңыз. / If you use this work, please cite it as below."
+title: "Адамның дауысындағы эмоцияларды нейрондық желілер арқылы анықтау"
+abstract: >-
+  Курстық жұмыс: RAVDESS деректер жиынындағы сегіз эмоция сыныбын дикторға тәуелсіз
+  анықтау (лог-мел спектрограмма, CNN және CNN–BiLSTM, MFCC+SVM базалық шешімдері,
+  үш тұқымды ансамбль, қателерді талдау). Coursework on speaker-independent speech
+  emotion recognition on RAVDESS with log-mel spectrograms, compact CNN and
+  CNN-BiLSTM models, MFCC+SVM baselines, seed ensembling and error analysis.
+authors:
+  - family-names: "Қабыл"
+    given-names: "Нұрдәулет Бакенұлы"
+    affiliation: "Л.Н. Гумилев атындағы Еуразия ұлттық университеті"
+    email: "Smetanch1k@users.noreply.github.com"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-12-01
+repository-code: "https://github.com/Smetanch1k/speech-emotion-recognition"
+url: "https://github.com/Smetanch1k/speech-emotion-recognition"
+keywords:
+  - speech emotion recognition
+  - RAVDESS
+  - deep learning
+  - convolutional neural network
+  - BiLSTM
+  - speaker-independent evaluation
+  - дауыстағы эмоцияны тану

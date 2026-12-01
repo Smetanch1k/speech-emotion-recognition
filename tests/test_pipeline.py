@@ -15,6 +15,10 @@ from src.model import build_model, count_parameters
 
 
 class TestPipeline(unittest.TestCase):
+    HAS_MANIFEST = C.MANIFEST_PATH.exists()
+    HAS_FEATURES = (C.DATA_DIR / "features_logmel.npz").exists()
+
+    @unittest.skipUnless(HAS_MANIFEST, "data/manifest.csv is missing (run python -m src.download)")
     def test_split_has_no_shared_actors(self) -> None:
         df = build_manifest()
         sets = {s: set(df.loc[df["split"] == s, "actor"]) for s in ("train", "val", "test")}
@@ -23,12 +27,14 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(sets["val"].isdisjoint(sets["test"]))
         self.assertEqual((len(sets["train"]), len(sets["val"]), len(sets["test"])), (16, 4, 4))
 
+    @unittest.skipUnless(HAS_MANIFEST, "data/manifest.csv is missing")
     def test_corpus_size_and_balance(self) -> None:
         df = build_manifest()
         self.assertEqual(len(df), 1440)
         self.assertEqual(df["emotion"].nunique(), 8)
         self.assertEqual(int((df["emotion"] == "neutral").sum()), 96)
 
+    @unittest.skipUnless(HAS_FEATURES, "data/features_logmel.npz is missing (run compute_features)")
     def test_feature_shape_and_normalization(self) -> None:
         feat = load_features()
         self.assertEqual(feat["X"].shape[1:], (C.N_MELS, 130))
@@ -47,6 +53,7 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(tuple(y.shape), (2, 8))
             self.assertGreater(count_parameters(model), 0)
 
+    @unittest.skipUnless(HAS_FEATURES, "data/features_logmel.npz is missing")
     def test_datasets_are_disjoint(self) -> None:
         train, val, test = make_datasets(seed=42, augment=False)
         self.assertEqual((len(train), len(val), len(test)), (960, 240, 240))

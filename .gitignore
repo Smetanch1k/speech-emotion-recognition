@@ -7,8 +7,11 @@ venv/
 .ipynb_checkpoints/
 
 # --- Data ---
-# RAVDESS is not redistributed here: CC BY-NC-SA 4.0, download via `python -m src.download`.
-data/
+# RAVDESS audio is not redistributed here: CC BY-NC-SA 4.0, download via `python -m src.download`.
+# Only the tiny metadata files are kept so that the split logic is reproducible without the corpus.
+data/*
+!data/manifest.csv
+!data/duration_stats.json
 
 # --- Large run artifacts (kept: config.json, result.json, history.json, csv, npz) ---
 outputs/runs/*/best.pt
@@ -25,4 +28,6 @@ Thumbs.db
 .vscode/
 .idea/
 tmp_*
+*.tmp
 ~$*
+~WRL*
