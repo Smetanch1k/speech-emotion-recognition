@@ -48,7 +48,11 @@ jobs:
           assert runs, "no result.json files found"
           for path in runs:
               data = json.loads(path.read_text(encoding="utf-8"))
-              for key in ("run", "model", "metrics", "best_epoch"):
+              for key in ("run", "model", "metrics"):
                   assert key in data, f"{path}: missing {key}"
+              for key in ("accuracy", "macro_f1", "uar"):
+                  assert key in data["metrics"], f"{path}: missing metrics.{key}"
+              if data["model"] in ("cnn", "crnn"):
+                  assert data.get("best_epoch") is not None, f"{path}: missing best_epoch"
           print(f"checked {len(runs)} runs")
           PY
