@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Note: the RAVDESS corpus is NOT distributed with this repository. It is
-available under CC BY-NC-SA 4.0 (Livingstone & Russo, PLoS ONE 13(5): e0196391,
-2018) and is downloaded by `python -m src.download`. The MIT license above
-applies only to the source code and the documents authored in this repository.
