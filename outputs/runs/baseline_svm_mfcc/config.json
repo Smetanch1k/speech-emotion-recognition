@@ -1,0 +1,18 @@
+{
+  "model": "SVM-RBF",
+  "C": 100.0,
+  "kernel": "rbf",
+  "gamma": "scale",
+  "features": "MFCC(40) + delta, mean/std per coefficient",
+  "train_size": 960,
+  "val_size": 240,
+  "test_size": 240,
+  "seed": 42,
+  "python": "3.13.15",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "timestamp": "2026-12-01 10:51:36"
+}

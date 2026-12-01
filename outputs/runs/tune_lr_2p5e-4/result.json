@@ -1,0 +1,160 @@
+{
+  "run": "tune_lr_2p5e-4",
+  "model": "cnn",
+  "seed": 42,
+  "augmentation": true,
+  "params": 155352,
+  "best_epoch": 15,
+  "epochs_run": 15,
+  "train_time_sec": 116.3,
+  "mean_epoch_sec": 7.75,
+  "metrics": {
+    "accuracy": 0.3125,
+    "macro_precision": 0.2438645116116233,
+    "macro_recall": 0.29296875,
+    "macro_f1": 0.22801348547952707,
+    "weighted_f1": 0.24321438451149555,
+    "uar": 0.29296875,
+    "per_class": {
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      },
+      "calm": {
+        "precision": 0.5853658536585366,
+        "recall": 0.75,
+        "f1": 0.6575342465753424,
+        "support": 32
+      },
+      "happy": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 32
+      },
+      "sad": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 32
+      },
+      "angry": {
+        "precision": 0.23308270676691728,
+        "recall": 0.96875,
+        "f1": 0.37575757575757573,
+        "support": 32
+      },
+      "fearful": {
+        "precision": 0.7142857142857143,
+        "recall": 0.3125,
+        "f1": 0.43478260869565216,
+        "support": 32
+      },
+      "disgust": {
+        "precision": 0.1,
+        "recall": 0.09375,
+        "f1": 0.0967741935483871,
+        "support": 32
+      },
+      "surprised": {
+        "precision": 0.3181818181818182,
+        "recall": 0.21875,
+        "f1": 0.25925925925925924,
+        "support": 32
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        3,
+        0,
+        0,
+        5,
+        1,
+        7,
+        0
+      ],
+      [
+        0,
+        24,
+        0,
+        0,
+        2,
+        0,
+        4,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        23,
+        2,
+        2,
+        5
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        9,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        31,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        10,
+        10,
+        3,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        29,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        24,
+        1,
+        0,
+        7
+      ]
+    ],
+    "log_loss": 1.6433134674953684,
+    "roc_auc_ovr": 0.8303517771291209
+  },
+  "python": "3.13.15",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "timestamp": "2026-12-01 10:59:03"
+}

@@ -1,0 +1,28 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Data ---
+# RAVDESS is not redistributed here: CC BY-NC-SA 4.0, download via `python -m src.download`.
+data/
+
+# --- Large run artifacts (kept: config.json, result.json, history.json, csv, npz) ---
+outputs/runs/*/best.pt
+outputs/runs/*/*.png
+
+# --- Third-party documents ---
+*методика*
+*әдістемелік*
+*методич*
+
+# --- Misc ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tmp_*
+~$*

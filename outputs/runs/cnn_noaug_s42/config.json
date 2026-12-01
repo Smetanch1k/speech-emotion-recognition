@@ -1,0 +1,61 @@
+{
+  "model": "cnn",
+  "params": 155352,
+  "seed": 42,
+  "epochs": 30,
+  "batch": 64,
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "label_smoothing": 0.05,
+  "width": 16,
+  "dropout": null,
+  "augmentation": false,
+  "train_fraction": 1.0,
+  "train_size": 960,
+  "val_size": 240,
+  "test_size": 240,
+  "input_shape": [
+    1,
+    64,
+    130
+  ],
+  "optimizer": "AdamW",
+  "scheduler": "ReduceLROnPlateau(factor=0.5, patience=3)",
+  "train_actors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "val_actors": [
+    17,
+    18,
+    19,
+    20
+  ],
+  "test_actors": [
+    21,
+    22,
+    23,
+    24
+  ],
+  "python": "3.13.15",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "device": "cpu",
+  "timestamp": "2026-12-01 11:03:21"
+}

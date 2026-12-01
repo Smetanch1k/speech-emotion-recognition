@@ -1,0 +1,162 @@
+{
+  "run": "ensemble_cnn_aug1e3",
+  "model": "ensemble",
+  "members": [
+    "cnn_aug1e3_s42",
+    "cnn_aug1e3_s43",
+    "cnn_aug1e3_s44"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "augmentation": true,
+  "params": 466056,
+  "best_epoch": null,
+  "epochs_run": null,
+  "train_time_sec": 720.5,
+  "mean_epoch_sec": null,
+  "metrics": {
+    "accuracy": 0.575,
+    "macro_precision": 0.4690504786541372,
+    "macro_recall": 0.5390625,
+    "macro_f1": 0.4798344362914587,
+    "weighted_f1": 0.5118233987108893,
+    "uar": 0.5390625,
+    "per_class": {
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 16
+      },
+      "calm": {
+        "precision": 0.4666666666666667,
+        "recall": 0.875,
+        "f1": 0.6086956521739131,
+        "support": 32
+      },
+      "happy": {
+        "precision": 0.3333333333333333,
+        "recall": 0.1875,
+        "f1": 0.24,
+        "support": 32
+      },
+      "sad": {
+        "precision": 0.18181818181818182,
+        "recall": 0.0625,
+        "f1": 0.09302325581395349,
+        "support": 32
+      },
+      "angry": {
+        "precision": 0.6136363636363636,
+        "recall": 0.84375,
+        "f1": 0.7105263157894737,
+        "support": 32
+      },
+      "fearful": {
+        "precision": 0.8095238095238095,
+        "recall": 0.53125,
+        "f1": 0.6415094339622641,
+        "support": 32
+      },
+      "disgust": {
+        "precision": 0.6585365853658537,
+        "recall": 0.84375,
+        "f1": 0.7397260273972602,
+        "support": 32
+      },
+      "surprised": {
+        "precision": 0.6888888888888889,
+        "recall": 0.96875,
+        "f1": 0.8051948051948052,
+        "support": 32
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        12,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        28,
+        0,
+        3,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        6,
+        1,
+        9,
+        3,
+        2,
+        8
+      ],
+      [
+        0,
+        16,
+        2,
+        2,
+        2,
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        27,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        1,
+        5,
+        5,
+        0,
+        17,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        27,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        31
+      ]
+    ],
+    "log_loss": 1.1007794169338603,
+    "roc_auc_ovr": 0.904058100103022
+  }
+}
