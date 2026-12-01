@@ -1,6 +1,8 @@
 """RAVDESS manifest, log-mel features and torch datasets."""
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import soundfile as sf
@@ -27,7 +29,7 @@ def parse_name(path) -> dict | None:
         return None
     actor = int(actor)
     return {
-        "path": str(path),
+        "path": Path(path).relative_to(C.ROOT).as_posix(),
         "emotion_id": emotion,
         "emotion": C.EMOTIONS[emotion][0],
         "emotion_kz": C.EMOTIONS[emotion][1],
@@ -59,7 +61,7 @@ def build_manifest(force: bool = False) -> pd.DataFrame:
 
 
 def _load_audio(path: str) -> np.ndarray:
-    y, sr = sf.read(path, dtype="float32", always_2d=False)
+    y, sr = sf.read(C.resolve_path(path), dtype="float32", always_2d=False)
     if y.ndim > 1:
         y = y.mean(axis=1)
     if sr != C.SAMPLE_RATE:

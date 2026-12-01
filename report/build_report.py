@@ -107,7 +107,7 @@ def corpus_stats() -> dict:
         return json.loads(cache.read_text(encoding="utf-8"))
     durations = []
     for p in df["path"]:
-        info = sf.info(p)
+        info = sf.info(C.resolve_path(p))
         durations.append(info.frames / info.samplerate)
     stats = {
         "total": len(df),
@@ -115,7 +115,7 @@ def corpus_stats() -> dict:
         "mean": float(np.mean(durations)),
         "min": float(np.min(durations)),
         "max": float(np.max(durations)),
-        "sr": int(sf.info(df["path"].iloc[0]).samplerate),
+        "sr": int(sf.info(C.resolve_path(df["path"].iloc[0])).samplerate),
     }
     cache.write_text(json.dumps(stats, indent=2), encoding="utf-8")
     return stats

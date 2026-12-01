@@ -36,3 +36,7 @@ try {
     }
     Start-Sleep -Milliseconds 500
 }
+
+# Word rewrites "last saved by" with the local profile name; restore the real author.
+Push-Location (Split-Path -Parent $PSScriptRoot)
+try { & python -m report.set_props $Docx } finally { Pop-Location }

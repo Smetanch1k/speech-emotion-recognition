@@ -129,6 +129,13 @@ def main() -> None:
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
+    props = prs.core_properties
+    props.title = ("Адамның дауысындағы эмоцияларды нейрондық желілер арқылы анықтау "
+                   "– қорғауға арналған презентация")
+    props.author = "Қабыл Нұрдәулет Бакенұлы"
+    props.last_modified_by = "Қабыл Нұрдәулет Бакенұлы"
+    props.subject = "Курстық жұмыс"
+    props.keywords = "RAVDESS, CNN, BiLSTM, speech emotion recognition"
 
     # 1 ---------- title
     s = prs.slides.add_slide(prs.slide_layouts[6])

@@ -11,6 +11,9 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+TITLE_KZ = "Адамның дауысындағы эмоцияларды нейрондық желілер арқылы анықтау"
+AUTHOR = "Қабыл Нұрдәулет Бакенұлы"
+
 
 def set_run_font(run, name: str = "Times New Roman", size: int | None = 14,
                  bold: bool | None = None, italic: bool | None = None) -> None:
@@ -139,6 +142,13 @@ class Report:
     def __init__(self) -> None:
         self.doc = Document()
         style_document(self.doc)
+        props = self.doc.core_properties
+        props.title = TITLE_KZ
+        props.subject = "Курстық жұмыс – дауыстағы эмоцияны тану"
+        props.author = AUTHOR
+        props.last_modified_by = AUTHOR
+        props.keywords = "RAVDESS, CNN, BiLSTM, speech emotion recognition"
+        props.language = "kk-KZ"
         self.headings: list[str] = []
         page_setup(self.doc.sections[0])
         self._first_section = self.doc.sections[0]

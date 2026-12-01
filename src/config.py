@@ -17,6 +17,13 @@ FIGURE_DIR = OUTPUT_DIR / "figures"
 TABLE_DIR = OUTPUT_DIR / "tables"
 MODEL_DIR = ROOT / "models"
 
+
+def resolve_path(path: str | Path) -> Path:
+    """Resolve a manifest path: relative entries are interpreted from the repo root."""
+    p = Path(path)
+    return p if p.is_absolute() else ROOT / p
+
+
 SAMPLE_RATE = 22050
 DURATION = 3.0               # seconds, fixed crop / zero pad
 N_FFT = 2048
