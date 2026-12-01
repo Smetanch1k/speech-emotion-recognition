@@ -27,16 +27,21 @@ try {
     [GC]::Collect()
     [GC]::WaitForPendingFinalizers()
     # Word may keep the file handle after Quit; end only headless instances.
-    for ($i = 0; $i -lt 10; $i++) {
+    for ($i = 0; $i -lt 20; $i++) {
         Start-Sleep -Milliseconds 500
         $left = Get-Process WINWORD -ErrorAction SilentlyContinue |
             Where-Object { $_.MainWindowTitle -eq "" }
         if (-not $left) { break }
         $left | Stop-Process -Force -ErrorAction SilentlyContinue
     }
-    Start-Sleep -Milliseconds 500
 }
 
-# Word rewrites "last saved by" with the local profile name; restore the real author.
+# Word rewrites "last saved by" with the local profile name and drops PDF metadata.
 Push-Location (Split-Path -Parent $PSScriptRoot)
-try { & python -m report.set_props $Docx } finally { Pop-Location }
+try {
+    for ($i = 0; $i -lt 5; $i++) {
+        & python -m report.set_props $Docx $Pdf
+        if ($LASTEXITCODE -eq 0) { break }
+        Start-Sleep -Seconds 2
+    }
+} finally { Pop-Location }
